@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+    <title>TransitionPage1</title>
+</head>
+<body data-barba="wrapper" class="h-screen w-full bg-black">
+  <div id="curtain" style="position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0, 0, 0, 0);z-index:9999;pointer-events:none;opacity:0; transition: opacity 0.7s cubic-bezier(.77,0,.18,1),
+            transform 0.7s cubic-bezier(.77,0,.18,1);
+"></div>
+  <nav>
+               <a href="about.html" class="text-black bg-red-400">About</a>
+            </nav>
+   <main data-barba="container" data-barba-namespace="home">
+       <section class="h-[100vh] w-full bg-white">
+         
+            
+            <h1 class="text-[10vh] text-green-200">It is the Index Page</h1>
+        
+        </section>
+
+        <section class="h-[100vh] w-full bg-gray-200"></section>
+    </main>
+
+<script src="https://unpkg.com/@barba/core"></script>
+
+<!-- jsdelivr -->
+<script src="https://cdn.jsdelivr.net/npm/@barba/core"></script>
+<script>
+  function showCurtain() {
+    document.getElementById('curtain').style.opacity = '1';
+  }
+  function hideCurtain() {
+    document.getElementById('curtain').style.opacity = '0';
+  }
+  barba.init({
+    transitions: [
+      {
+        name: 'curtain-transition',
+        leave(data) {
+          return new Promise(resolve => {
+            showCurtain();
+            setTimeout(resolve, 700);
+          });
+        },
+        enter(data) {
+          hideCurtain();
+        }
+      }
+    ]
+  });
+</script>
+</body>
+</html>
+        <section class="h-[100vh] w-full bg-gray-200"></section>
+    </main>
+
+<script src="https://unpkg.com/@barba/core"></script>
+
+<!-- jsdelivr -->
+<script src="https://cdn.jsdelivr.net/npm/@barba/core"></script>
+<script>
+  barba.init({
+    // ...
+  })
+</script>
+</body>
+</html>
